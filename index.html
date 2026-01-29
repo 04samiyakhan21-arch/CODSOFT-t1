@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced Signup Flow</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #fde7f3, #e5d9ff);
+    }
+
+    .phone {
+      width: 350px;
+      background: #fff;
+      border-radius: 30px;
+      padding: 25px;
+      box-shadow: 0 30px 50px rgba(0,0,0,0.15);
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .header { text-align: center; margin-bottom: 18px; }
+    .header h2 { color: #8b5cf6; }
+    .header p { font-size: 13px; color: #777; }
+
+    .tabs {
+      display: flex;
+      background: #f4ecff;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #8b5cf6;
+      transition: 0.3s;
+    }
+
+    .tab.active {
+      background: linear-gradient(135deg, #f7a8d8, #b695ff);
+      color: white;
+    }
+
+    .form { display: none; animation: slide 0.4s ease; }
+    .form.active { display: block; }
+
+    @keyframes slide {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid #ddd;
+      margin-bottom: 6px;
+      outline: none;
+    }
+
+    input:focus { border-color: #c4a5ff; }
+
+    .password-box { position: relative; }
+
+    .toggle {
+      position: absolute;
+      right: 14px;
+      top: 12px;
+      font-size: 12px;
+      cursor: pointer;
+      color: #8b5cf6;
+    }
+
+    .error {
+      font-size: 11px;
+      color: red;
+      display: none;
+      margin-bottom: 6px;
+    }
+
+    .success {
+      font-size: 12px;
+      color: green;
+      text-align: center;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .checkbox { font-size: 12px; margin: 8px 0; color: #666; }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #f7a8d8, #b695ff);
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: transform 0.2s;
+    }
+
+    .btn:hover { transform: scale(1.03); }
+
+  </style>
+</head>
+<body>
+
+<div class="phone">
+
+  <div class="header">
+    <h2>User Account</h2>
+    <p>Login or create a new account</p>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="showLogin()">Login</div>
+    <div class="tab" onclick="showSignup()">Sign Up</div>
+  </div>
+
+  <!-- Login Form -->
+  <div id="loginForm" class="form active">
+    <input type="email" id="loginEmail" placeholder="Email">
+    <div class="error" id="loginEmailError">Invalid email address</div>
+
+    <div class="password-box">
+      <input type="password" id="loginPassword" placeholder="Password">
+      <span class="toggle" onclick="togglePassword('loginPassword', this)">Show</span>
+    </div>
+    <div class="error" id="loginPassError">Password must be 6 characters</div>
+
+    <button class="btn" onclick="validateLogin()">Login</button>
+    <div class="success" id="loginSuccess">Login successful ✔</div>
+  </div>
+
+  <!-- Signup Form -->
+  <div id="signupForm" class="form">
+    <input type="email" id="signupEmail" placeholder="Email">
+    <div class="error" id="signupEmailError">Invalid email address</div>
+
+    <div class="password-box">
+      <input type="password" id="signupPassword" placeholder="Password">
+      <span class="toggle" onclick="togglePassword('signupPassword', this)">Show</span>
+    </div>
+    <div class="error" id="signupPassError">Password must be 6 characters</div>
+
+    <div class="checkbox">
+      <input type="checkbox" id="policy"> I agree to privacy policy
+    </div>
+    <div class="error" id="policyError">Accept the policy</div>
+
+    <button class="btn" onclick="validateSignup()">Sign Up</button>
+    <div class="success" id="signupSuccess">Account created successfully ✔</div>
+  </div>
+
+</div>
+
+<script>
+  function showLogin() {
+    document.querySelectorAll('.tab')[0].classList.add('active');
+    document.querySelectorAll('.tab')[1].classList.remove('active');
+    loginForm.classList.add('active');
+    signupForm.classList.remove('active');
+  }
+
+  function showSignup() {
+    document.querySelectorAll('.tab')[1].classList.add('active');
+    document.querySelectorAll('.tab')[0].classList.remove('active');
+    signupForm.classList.add('active');
+    loginForm.classList.remove('active');
+  }
+
+  function togglePassword(id, el) {
+    let input = document.getElementById(id);
+    if (input.type === 'password') {
+      input.type = 'text';
+      el.innerText = 'Hide';
+    } else {
+      input.type = 'password';
+      el.innerText = 'Show';
+    }
+  }
+
+  function validateLogin() {
+    let email = loginEmail.value;
+    let pass = loginPassword.value;
+    let valid = true;
+
+    loginEmailError.style.display = email.includes('@') ? 'none' : 'block';
+    loginPassError.style.display = pass.length >= 6 ? 'none' : 'block';
+
+    valid = email.includes('@') && pass.length >= 6;
+    loginSuccess.style.display = valid ? 'block' : 'none';
+  }
+
+  function validateSignup() {
+    let email = signupEmail.value;
+    let pass = signupPassword.value;
+    let policy = document.getElementById('policy').checked;
+    let valid = true;
+
+    signupEmailError.style.display = email.includes('@') ? 'none' : 'block';
+    signupPassError.style.display = pass.length >= 6 ? 'none' : 'block';
+    policyError.style.display = policy ? 'none' : 'block';
+
+    valid = email.includes('@') && pass.length >= 6 && policy;
+    signupSuccess.style.display = valid ? 'block' : 'none';
+  }
+</script>
+
+</body>
+</html>
+
+
+
